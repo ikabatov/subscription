@@ -29,6 +29,7 @@ public class SubscriptionService {
     private final SubscriptionMapper mapper;
     private final JsonMapper jsonMapper;
 
+    @Transactional(readOnly = true)
     public SubscriptionResponse getByLogin(String login) {
         Subscription subscription = subRepository.findById(login).orElseThrow(
                 () -> {
@@ -41,7 +42,7 @@ public class SubscriptionService {
     @Transactional
     public void expireSubscriptions() {
         List<Subscription> expired = subRepository.findByTypeAndExpiresAtBefore(SubscriptionType.PAID, OffsetDateTime.now());
-        for (Subscription sub: expired) {
+        for (Subscription sub : expired) {
             sub.setType(SubscriptionType.FREE);
             sub.setExpiresAt(null);
             subRepository.save(sub);

@@ -21,6 +21,4 @@ public class SubscriptionController {
     public SubscriptionResponse getSubscription(@PathVariable String login) {
         return subscriptionService.getByLogin(login);
     }
-
-
 }

@@ -19,7 +19,6 @@ import java.util.UUID;
 @Getter
 @Setter
 @NoArgsConstructor
-
 public class Outbox {
 
     @Id
@@ -32,7 +31,7 @@ public class Outbox {
     @JdbcTypeCode(SqlTypes.JSON)
     private String payload;
 
-    @Column(name = "created_at", nullable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     @CreationTimestamp
     private OffsetDateTime createdAt;
 
